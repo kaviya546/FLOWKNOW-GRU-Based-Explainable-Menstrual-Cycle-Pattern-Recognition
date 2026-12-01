@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowKnow | Menstrual Health</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="floating-flower flower-one">✿</div>
+<div class="floating-flower flower-two">✿</div>
+<div class="floating-flower flower-three">✿</div>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-flower">✿</span>
+            <span>FlowKnow</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <button class="nav active" data-page="dashboard">
+            <span class="nav-icon">⌂</span> Dashboard
+        </button>
+
+        <button class="nav" data-page="history">
+            <span class="nav-icon">▦</span> Cycle History
+        </button>
+
+        <button class="nav" data-page="symptoms">
+            <span class="nav-icon">♡</span> Symptom Tracker
+        </button>
+
+        <button class="nav" data-page="insights">
+            <span class="nav-icon">✧</span> AI Insights
+        </button>
+
+        <button class="nav" data-page="reports">
+            <span class="nav-icon">▤</span> Reports
+        </button>
+
+        <button class="nav" data-page="settings">
+            <span class="nav-icon">⚙</span> Settings
+        </button>
+
+        <div class="sidebar-decoration">
+            <span>✿</span>
+        </div>
+
+        <div class="privacy-card">
+            <h3>🔒 Your Privacy Matters</h3>
+            <p>Your health information deserves protection.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div>
+                <p class="eyebrow">YOUR PERSONAL HEALTH SPACE</p>
+
+                <h1>Good Day <span class="header-flower">🌷</span></h1>
+
+                <p class="subtitle">
+                    Welcome to your smarter menstrual health journey.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <button class="notification-button" aria-label="Notifications">
+                    ♧
+                </button>
+
+                <div class="profile">
+                    <div class="profile-icon">K</div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <!-- HERO -->
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <p class="hero-label">
+                        ✦ YOUR HEALTH, YOUR STORY
+                    </p>
+
+                    <h2>
+                        Understand your body.<br>
+                        Discover your patterns.
+                    </h2>
+
+                    <p class="hero-description">
+                        Track cycle history, explore symptom patterns
+                        and discover meaningful insights through
+                        intelligent data analysis.
+                    </p>
+
+                    <button class="hero-button" data-goto="insights">
+                        Explore AI Insights →
+                    </button>
+
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="hero-flower">✿</div>
+                    <div class="hero-leaf">❋</div>
+                </div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card stat-pink">
+
+                    <div class="stat-top">
+                        <span>Average Cycle Length</span>
+                        <span class="stat-icon">♡</span>
+                    </div>
+
+                    <h2 id="avgCycle">--</h2>
+
+                    <p>Based on recorded history</p>
+
+                </div>
+
+
+                <div class="stat-card stat-purple">
+
+                    <div class="stat-top">
+                        <span>Cycles Tracked</span>
+                        <span class="stat-icon">▦</span>
+                    </div>
+
+                    <h2 id="totalCycles">0</h2>
+
+                    <p>Your tracking journey starts here</p>
+
+                </div>
+
+
+                <div class="stat-card stat-rose">
+
+                    <div class="stat-top">
+                        <span>Cycle Variation</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+
+                    <h2 id="cycleVariation">--</h2>
+
+                    <p>Based on recorded cycle lengths</p>
+
+                </div>
+
+
+                <div class="stat-card stat-lavender">
+
+                    <div class="stat-top">
+                        <span>AI Analysis</span>
+                        <span class="stat-icon">✧</span>
+                    </div>
+
+                    <h2 id="aiStatus">Pending</h2>
+
+                    <p>Awaiting sufficient data</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD LOWER CONTENT -->
+            <div class="dashboard-grid">
+
+                <!-- CHART -->
+                <div class="card analytics-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h2>Cycle Analytics</h2>
+                            <p>Visualize your cycle patterns over time</p>
+                        </div>
+
+                        <span class="badge">• ANALYTICS</span>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="cycleChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- AI INSIGHTS -->
+                <div class="card insights-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h2>✧ AI Health Insights</h2>
+                            <p>Intelligent pattern exploration</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <span class="insight-icon">✦</span>
+
+                        <div class="insight-content">
+
+                            <h3>Pattern Analysis</h3>
+
+                            <h4>
+                                <span class="small-flower">✿</span>
+                                FlowKnow AI Prediction
+                            </h4>
+
+                            <div id="predictionResult">
+                                <p>
+                                    Add cycle records to begin your AI analysis.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <span class="insight-icon">♡</span>
+
+                        <div class="insight-content">
+
+                            <h3>Symptom Correlation</h3>
+
+                            <p>
+                                Explore how recorded symptoms vary
+                                across different cycles.
+                            </p>
+
+                            <p id="symptomInsight"></p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="insight-box">
+
+                        <span class="insight-icon">✧</span>
+
+                        <div class="insight-content">
+
+                            <h3>Explainable AI</h3>
+
+                            <p id="explanation">
+                                Your insights will appear after recording data.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT HISTORY -->
+            <div class="card recent-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h2>Recent Cycle History</h2>
+                        <p>Your latest recorded cycles</p>
+                    </div>
+
+                    <button class="secondary-button" data-goto="history">
+                        View All →
+                    </button>
+
+                </div>
+
+                <div id="dashboardHistory"></div>
+
+            </div>
+
+
+            <button class="add-cycle-button" id="openAddCycle">
+                + Add Cycle
+            </button>
+
+        </section>
+
+
+        <!-- HISTORY PAGE -->
+        <section class="page" id="history">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Cycle History</h1>
+                    <p>View and manage your recorded cycles.</p>
+                </div>
+
+                <button class="primary-button" id="openAddCycleHistory">
+                    + Add Cycle
+                </button>
+
+            </div>
+
+            <div class="card">
+                <div id="historyList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- SYMPTOMS PAGE -->
+        <section class="page" id="symptoms">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Symptom Tracker</h1>
+                    <p>Understand the symptoms you record across cycles.</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Symptom Frequency</h2>
+
+                <div id="symptomFrequency"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI INSIGHTS PAGE -->
+        <section class="page" id="insights">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>AI Health Insights</h1>
+                    <p>Explore your recorded menstrual health patterns.</p>
+                </div>
+
+            </div>
+
+            <div class="card prediction-main-card">
+
+                <h2>
+                    <span class="small-flower">✿</span>
+                    FlowKnow AI Prediction
+                </h2>
+
+                <div id="fullPrediction">
+                    <p>Add a cycle record to generate a prediction.</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Explainable AI</h2>
+
+                <p id="explanation">
+                    Your explanation will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS PAGE -->
+        <section class="page" id="reports">
+
+            <div class="card report-main">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h2>▤ Health Reports</h2>
+
+                        <p>
+                            Summary of your recorded menstrual cycle information
+                        </p>
+                    </div>
+
+                    <button class="primary-button" onclick="window.print()">
+                        Print / Save as PDF
+                    </button>
+
+                </div>
+
+
+                <div class="report-grid">
+
+                    <div class="report-card">
+                        <p>Total Cycles</p>
+                        <h2 id="reportTotal">0</h2>
+                        <small>Records saved</small>
+                    </div>
+
+                    <div class="report-card">
+                        <p>Average Cycle Length</p>
+                        <h2 id="reportAverage">--</h2>
+                        <small>Days</small>
+                    </div>
+
+                    <div class="report-card">
+                        <p>Shortest Cycle</p>
+                        <h2 id="reportShortest">--</h2>
+                        <small>Days</small>
+                    </div>
+
+                    <div class="report-card">
+                        <p>Longest Cycle</p>
+                        <h2 id="reportLongest">--</h2>
+                        <small>Days</small>
+                    </div>
+
+                </div>
+
+
+                <div class="reports-grid">
+
+                    <div class="card inner-card">
+
+                        <h2>Cycle Summary</h2>
+
+                        <p id="cycleSummary">
+                            Your cycle summary will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <div class="card inner-card">
+
+                        <h2>Symptom Frequency</h2>
+
+                        <div id="symptomFrequency"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your FlowKnow tracking information.</p>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Data Storage</h2>
+
+                <p>
+                    Your cycle records are saved locally in your browser.
+                    Refreshing the page will not erase your records.
+                </p>
+
+                <button class="danger-button" onclick="clearAllRecords()">
+                    Delete All Cycle Records
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD CYCLE MODAL -->
+<div class="modal" id="cycleModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Add Cycle Record <span class="small-flower">✿</span></h2>
+                <p>Enter your cycle information</p>
+            </div>
+
+            <button class="close-button" id="closeModal">×</button>
+
+        </div>
+
+
+        <form id="cycleForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="startDate">Period Start Date</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate">Period End Date</label>
+                    <input type="date" id="endDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cycleLength">Cycle Length (days)</label>
+                    <input type="number" id="cycleLength" min="1" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="periodDuration">Period Duration (days)</label>
+                    <input type="number" id="periodDuration" min="1" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="flowLevel">Flow Level</label>
+
+                    <select id="flowLevel" required>
+                        <option value="">Select flow</option>
+                        <option value="Light">Light</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="Heavy">Heavy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="stressLevel">Stress Level (1–10)</label>
+
+                    <input
+                        type="number"
+                        id="stressLevel"
+                        min="1"
+                        max="10"
+                        value="5"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="symptoms-section">
+
+                <h3>Symptoms</h3>
+
+                <div class="symptom-grid">
+
+                    <label class="symptom-option">
+                        <input type="checkbox" id="acne">
+                        <span>Acne</span>
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" id="fatigue">
+                        <span>Fatigue</span>
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" id="moodChanges">
+                        <span>Mood Changes</span>
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" id="weightChange">
+                        <span>Weight Changes</span>
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" id="hairChanges">
+                        <span>Hair Changes</span>
+                    </label>
+
+                    <label class="symptom-option">
+                        <input type="checkbox" id="pain">
+                        <span>Cramps</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="secondary-button" id="cancelCycle">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Save Cycle
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
