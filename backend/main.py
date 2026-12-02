@@ -1,9 +1,13 @@
 
+import json
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from predict import predict_flowknow, label_encoder
 
-from backend.predict import predict_flowknow, label_encoder
+MODEL_METRICS_PATH = Path(__file__).resolve().parent.parent / "models" / "model_metrics.json"
 
 
 # ==========================================
@@ -80,7 +84,31 @@ def health_check():
 
 
 # ==========================================
-# 6. PREDICTION ENDPOINT
+# 6. MODEL PERFORMANCE ENDPOINT
+# ==========================================
+
+@app.get("/model-performance")
+def model_performance():
+    if not MODEL_METRICS_PATH.is_file():
+        return {
+            "status": "not_evaluated",
+            "message": "Model performance metrics are not available yet."
+        }
+
+    try:
+        with MODEL_METRICS_PATH.open("r", encoding="utf-8") as metrics_file:
+            metrics = json.load(metrics_file)
+    except (OSError, json.JSONDecodeError):
+        return {
+            "status": "unavailable",
+            "message": "Model performance metrics could not be loaded."
+        }
+
+    return metrics
+
+
+# ==========================================
+# 7. PREDICTION ENDPOINT
 # ==========================================
 
 @app.post("/predict")

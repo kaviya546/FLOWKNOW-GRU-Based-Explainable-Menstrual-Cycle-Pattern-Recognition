@@ -194,6 +194,40 @@
             </div>
 
 
+            <!-- MODEL PERFORMANCE -->
+            <section class="card model-performance-card" aria-labelledby="modelPerformanceTitle">
+                <div class="card-heading">
+                    <div>
+                        <h2 id="modelPerformanceTitle">AI Model Performance</h2>
+                        <p>Evaluation on the held-out test dataset</p>
+                    </div>
+                    <span class="badge">GRU MODEL</span>
+                </div>
+
+                <div class="model-metrics-grid" id="modelMetrics" aria-live="polite">
+                    <div class="model-metric">
+                        <span>Test Accuracy</span>
+                        <strong id="modelAccuracy">--</strong>
+                    </div>
+                    <div class="model-metric">
+                        <span>Precision <small>(macro)</small></span>
+                        <strong id="modelPrecision">--</strong>
+                    </div>
+                    <div class="model-metric">
+                        <span>Recall <small>(macro)</small></span>
+                        <strong id="modelRecall">--</strong>
+                    </div>
+                    <div class="model-metric">
+                        <span>F1-score <small>(macro)</small></span>
+                        <strong id="modelF1">--</strong>
+                    </div>
+                </div>
+                <p class="model-performance-status" id="modelPerformanceStatus" role="status">
+                    Loading model evaluation metrics...
+                </p>
+            </section>
+
+
             <!-- DASHBOARD LOWER CONTENT -->
             <div class="dashboard-grid">
 

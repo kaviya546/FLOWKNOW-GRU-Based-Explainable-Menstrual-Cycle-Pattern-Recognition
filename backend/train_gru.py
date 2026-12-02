@@ -4,6 +4,7 @@
 # ============================================================
 
 import os
+import json
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -14,7 +15,8 @@ from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    precision_recall_fscore_support
 )
 
 # ============================================================
@@ -203,6 +205,30 @@ accuracy = accuracy_score(
     y_test,
     y_pred
 )
+
+macro_precision, macro_recall, macro_f1, _ = precision_recall_fscore_support(
+    y_test,
+    y_pred,
+    average="macro",
+    zero_division=0
+)
+
+metrics_path = os.path.join(MODEL_DIR, "model_metrics.json")
+
+with open(metrics_path, "w", encoding="utf-8") as file:
+    json.dump({
+        "status": "available",
+        "test_samples": int(len(y_test)),
+        "averaging": "macro",
+        "metrics": {
+            "accuracy": float(accuracy),
+            "precision": float(macro_precision),
+            "recall": float(macro_recall),
+            "f1_score": float(macro_f1)
+        },
+        "source": "Saved GRU model evaluated on X_test/y_test"
+    }, file, indent=2)
+    file.write("\n")
 
 print(f"\nPrediction Accuracy: {accuracy * 100:.2f}%")
 
@@ -431,10 +457,11 @@ print("========================================")
 print("\nFiles saved inside models folder:")
 
 print("1. flowknow_gru_model.keras")
-print("2. classification_report.txt")
-print("3. confusion_matrix.png")
-print("4. accuracy_graph.png")
-print("5. loss_graph.png")
-print("6. training_results.txt")
+print("2. model_metrics.json")
+print("3. classification_report.txt")
+print("4. confusion_matrix.png")
+print("5. accuracy_graph.png")
+print("6. loss_graph.png")
+print("7. training_results.txt")
 
 print("\nFlowKnow model is ready!")

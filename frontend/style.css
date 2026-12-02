@@ -396,6 +396,49 @@ button {
     font-size: 10px;
 }
 
+/* ================= MODEL PERFORMANCE ================= */
+
+.model-performance-card {
+    margin-bottom: 22px;
+}
+
+.model-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.model-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #f0dce8;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #fffafd, #fff0f7);
+}
+
+.model-metric > span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.model-metric small {
+    font-size: 9px;
+}
+
+.model-metric strong {
+    color: var(--pink-dark);
+    font-size: 24px;
+}
+
+.model-performance-status {
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
 /* ================= DASHBOARD GRID ================= */
 
 .dashboard-grid {
@@ -922,6 +965,10 @@ button {
     .report-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .model-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 850px) {
@@ -1042,6 +1089,14 @@ button {
 
     .report-grid {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .model-metric {
+        padding: 13px;
+    }
+
+    .model-metric strong {
+        font-size: 21px;
     }
 
     .form-grid {

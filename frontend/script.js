@@ -1,5 +1,6 @@
 
 const API_URL = "http://127.0.0.1:8000/predict";
+const MODEL_PERFORMANCE_URL = "http://127.0.0.1:8000/model-performance";
 const STORAGE_KEY = "flowknow_cycle_records";
 
 let cycleRecords = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -11,6 +12,53 @@ let cycleChart;
 
 function saveRecords() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cycleRecords));
+}
+
+
+// ================= MODEL PERFORMANCE =================
+
+async function loadModelPerformance() {
+    const status = document.getElementById("modelPerformanceStatus");
+    const metricsContainer = document.getElementById("modelMetrics");
+
+    try {
+        const response = await fetch(MODEL_PERFORMANCE_URL);
+        if (!response.ok) {
+            throw new Error("Model performance request failed");
+        }
+
+        const result = await response.json();
+        const metrics = result.metrics;
+
+        if (result.status !== "available" || !metrics) {
+            metricsContainer.hidden = true;
+            status.textContent = result.message ||
+                "Model performance metrics have not been evaluated yet.";
+            return;
+        }
+
+        const formatPercent = value =>
+            Number.isFinite(Number(value))
+                ? `${(Number(value) * 100).toFixed(2)}%`
+                : "--";
+
+        document.getElementById("modelAccuracy").textContent =
+            formatPercent(metrics.accuracy);
+        document.getElementById("modelPrecision").textContent =
+            formatPercent(metrics.precision);
+        document.getElementById("modelRecall").textContent =
+            formatPercent(metrics.recall);
+        document.getElementById("modelF1").textContent =
+            formatPercent(metrics.f1_score);
+
+        metricsContainer.hidden = false;
+        status.textContent = `Macro averages on ${result.test_samples} held-out test examples.`;
+    } catch (error) {
+        console.error("Model performance error:", error);
+        metricsContainer.hidden = true;
+        status.textContent =
+            "Model performance metrics are currently unavailable. Check that the FastAPI backend is running.";
+    }
 }
 
 
@@ -1006,6 +1054,8 @@ function clearAllRecords() {
 // ================= INITIALIZE =================
 
 initializeChart();
+
+loadModelPerformance();
 
 displayHistory();
 
