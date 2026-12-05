@@ -1,19 +1,51 @@
-import numpy as np
+"""Inference using the trained FlowKnow GRU and its fitted preprocessing assets."""
 
-CLASS_NAMES = [
-    "Regular",
-    "Stress-associated",
-    "PCOS-associated",
-    "Thyroid-associated"
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+from tensorflow.keras.models import load_model
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+PROCESSED_DIR = BASE_DIR / "dataset" / "processed"
+MODEL_PATH = BASE_DIR / "models" / "flowknow_gru_model.keras"
+SCALER_PATH = PROCESSED_DIR / "scaler.pkl"
+ENCODER_PATH = PROCESSED_DIR / "label_encoder.pkl"
+
+FEATURE_COLUMNS = [
+    "cycle_length", "period_duration", "acne", "fatigue", "mood_changes",
+    "weight_changes", "hair_changes", "cramps", "stress_level",
 ]
 
-class DummyEncoder:
-    classes_ = np.array(CLASS_NAMES)
 
-    def inverse_transform(self, values):
-        return [CLASS_NAMES[int(v)] for v in values]
+def load_prediction_assets():
+    missing = [
+        str(path) for path in (MODEL_PATH, SCALER_PATH, ENCODER_PATH)
+        if not path.is_file()
+    ]
+    if missing:
+        raise FileNotFoundError(
+            "Prediction assets are missing: " + ", ".join(missing)
+            + ". Run preprocess_data.py and train_gru.py first."
+        )
 
-label_encoder = DummyEncoder()
+    model = load_model(MODEL_PATH)
+    scaler = joblib.load(SCALER_PATH)
+    label_encoder = joblib.load(ENCODER_PATH)
+
+    if list(getattr(scaler, "feature_names_in_", FEATURE_COLUMNS)) != FEATURE_COLUMNS:
+        raise ValueError("Saved scaler feature order does not match the API feature order.")
+    if model.input_shape[-1] != len(FEATURE_COLUMNS):
+        raise ValueError("Saved model input dimension does not match the API features.")
+    if model.output_shape[-1] != len(label_encoder.classes_):
+        raise ValueError("Saved model output dimension does not match the label encoder.")
+
+    return model, scaler, label_encoder
+
+
+model, scaler, label_encoder = load_prediction_assets()
 
 
 def predict_flowknow(
@@ -25,48 +57,15 @@ def predict_flowknow(
     weight_changes,
     hair_changes,
     cramps,
-    stress_level
+    stress_level,
 ):
-
-    scores = np.array([0.10, 0.10, 0.10, 0.10])
-
-    # Stress-associated pattern
-    if stress_level >= 7 or mood_changes:
-        scores[1] += 0.40
-
-    # PCOS-associated pattern
-    if acne and weight_changes and hair_changes:
-        scores[2] += 0.60
-    elif acne and hair_changes:
-        scores[2] += 0.35
-
-    # Thyroid-associated pattern
-    if fatigue and weight_changes:
-        scores[3] += 0.40
-
-    if cycle_length > 35 or cycle_length < 21:
-        scores[2] += 0.15
-        scores[3] += 0.15
-
-    if period_duration > 7:
-        scores[3] += 0.10
-
-    if cramps:
-        scores[0] += 0.05
-
-    scores = scores / scores.sum()
-
-    predicted_index = np.argmax(scores)
-    predicted_class = CLASS_NAMES[predicted_index]
-
-    print("\n========== FLOWKNOW ==========")
-    print("Predicted Pattern:", predicted_class)
-
-    for name, probability in zip(CLASS_NAMES, scores):
-        print(f"{name}: {probability * 100:.2f}%")
-
-    print("\nResearch demonstration only.")
-    print("Not a medical diagnosis.")
-    print("=============================")
-
-    return predicted_class, scores
+    """Return the GRU's most likely pattern and per-class probabilities."""
+    values = np.asarray([[
+        cycle_length, period_duration, acne, fatigue, mood_changes,
+        weight_changes, hair_changes, cramps, stress_level,
+    ]], dtype=np.float32)
+    scaled = scaler.transform(pd.DataFrame(values, columns=FEATURE_COLUMNS)).astype(np.float32)
+    gru_input = scaled.reshape(1, 1, len(FEATURE_COLUMNS))
+    probabilities = model.predict(gru_input, verbose=0)[0]
+    class_index = int(np.argmax(probabilities))
+    return str(label_encoder.classes_[class_index]), probabilities

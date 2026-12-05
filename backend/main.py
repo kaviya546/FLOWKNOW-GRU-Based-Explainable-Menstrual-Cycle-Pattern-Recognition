@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from predict import predict_flowknow, label_encoder
+from predict import predict_flowknow, label_encoder, MODEL_PATH, SCALER_PATH, ENCODER_PATH
 
 MODEL_METRICS_PATH = Path(__file__).resolve().parent.parent / "models" / "model_metrics.json"
 
@@ -79,7 +79,9 @@ def health_check():
     return {
         "status": "healthy",
         "project": "FlowKnow",
-        "model": "GRU"
+        "model": "GRU",
+        "model_loaded": MODEL_PATH.is_file(),
+        "preprocessing_assets_loaded": SCALER_PATH.is_file() and ENCODER_PATH.is_file(),
     }
 
 

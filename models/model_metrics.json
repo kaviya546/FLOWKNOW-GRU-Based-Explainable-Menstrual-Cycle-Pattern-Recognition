@@ -1,12 +1,64 @@
 {
-  "status": "available",
-  "test_samples": 150,
-  "averaging": "macro",
-  "metrics": {
-    "accuracy": 1.0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1_score": 1.0
-  },
-  "source": "Saved GRU model evaluated on X_test/y_test"
+    "status": "available",
+    "selected_configuration": {
+        "name": "GRU_64",
+        "units": 64,
+        "dense_units": 32,
+        "dropout": 0.4,
+        "l2_value": 0.001,
+        "learning_rate": 0.0005
+    },
+    "validation_accuracy": 0.8639456033706665,
+    "validation_loss": 0.39272600412368774,
+    "test_samples": 148,
+    "split_samples": {
+        "training": 688,
+        "validation": 147,
+        "testing": 148
+    },
+    "feature_order": [
+        "cycle_length",
+        "period_duration",
+        "acne",
+        "fatigue",
+        "mood_changes",
+        "weight_changes",
+        "hair_changes",
+        "cramps",
+        "stress_level"
+    ],
+    "class_names": [
+        "PCOS-associated",
+        "Regular",
+        "Stress-associated",
+        "Thyroid-associated"
+    ],
+    "data_type": "synthetic research/demo data; not clinically validated",
+    "timesteps": 1,
+    "averaging": "macro",
+    "metrics": {
+        "accuracy": 0.8175675675675675,
+        "precision": 0.8137175324675325,
+        "recall": 0.8177354986565513,
+        "f1_score": 0.8030346582086101,
+        "test_loss": 0.4836496412754059
+    },
+    "configuration_comparison": [
+        {
+            "configuration": "GRU_32",
+            "validation_accuracy": 0.8367347121238708,
+            "validation_loss": 0.3893257975578308
+        },
+        {
+            "configuration": "GRU_48",
+            "validation_accuracy": 0.8571428656578064,
+            "validation_loss": 0.39255982637405396
+        },
+        {
+            "configuration": "GRU_64",
+            "validation_accuracy": 0.8639456033706665,
+            "validation_loss": 0.39272600412368774
+        }
+    ],
+    "source": "GRU evaluated on held-out test dataset"
 }

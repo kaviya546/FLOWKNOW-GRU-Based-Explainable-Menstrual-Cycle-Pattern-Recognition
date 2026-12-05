@@ -1,0 +1,24 @@
+FLOWKNOW GRU TRAINING RESULTS
+==============================
+
+Selected Configuration: GRU_64
+Validation Accuracy: 86.39%
+Test Accuracy: 81.76%
+Test Loss: 0.4836
+Macro Precision: 81.37%
+Macro Recall: 81.77%
+Macro F1 Score: 80.30%
+
+Data note: Synthetic research/demo data; not clinically validated.
+Input note: One timestep per example; no multi-cycle sequence.
+
+CONFIGURATION COMPARISON
+GRU_32: Validation Accuracy = 83.67%, Validation Loss = 0.3893
+GRU_48: Validation Accuracy = 85.71%, Validation Loss = 0.3926
+GRU_64: Validation Accuracy = 86.39%, Validation Loss = 0.3927
+
+Number of Features: 9
+Number of Classes: 4
+Training Samples: 688
+Validation Samples: 147
+Testing Samples: 148
